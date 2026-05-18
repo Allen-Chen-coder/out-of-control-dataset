@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoboMoat RRD - 管理后台</title>
+    <script>window.__IS_ADMIN__ = true;</script>
+    <script>
+      (function() {
+        fetch('/index.html')
+          .then(function(r) { return r.text(); })
+          .then(function(html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var elements = doc.querySelectorAll('link[href], script[src]');
+            elements.forEach(function(el) {
+              var clone = document.createElement(el.tagName);
+              for (var i = 0; i < el.attributes.length; i++) {
+                clone.setAttribute(el.attributes[i].name, el.attributes[i].value);
+              }
+              if (el.tagName === 'SCRIPT') {
+                document.body.appendChild(clone);
+              } else {
+                document.head.appendChild(clone);
+              }
+            });
+          });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
